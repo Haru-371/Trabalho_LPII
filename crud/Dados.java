@@ -9,7 +9,7 @@ public class Dados {
     private int contador;
 
     public Dados() {
-        pessoas = new Pessoa[400]; // Supondo um limite de 100 pessoas
+        pessoas = new Pessoa[400];
         contador = 0;
     }
 
@@ -27,14 +27,14 @@ public class Dados {
             String cargo = dados[4];
             String turma = dados[5];
             String setor = dados[6];
-            if (cargo.equalsIgnoreCase("discente")) {
+            if (cargo.equals("Discente")) {
                 pessoas[contador] = new Aluno(matricula, nome, email, senha, cargo, turma);
             } 
-            else if (cargo.equalsIgnoreCase("geral")) {
+            else if (cargo.equals("Geral")) {
                 pessoas[contador] = new Funcionario(matricula, nome, email, senha, cargo, setor);
             } 
             else {
-                pessoas[contador] = new Pessoa(matricula, nome, email, senha, cargo);
+                pessoas[contador] = new Docente(matricula, nome, email, senha, cargo);
             }
             contador++;
         }
@@ -58,6 +58,7 @@ public class Dados {
         }
         System.out.println("Pessoa com matrícula " + matricula + " não encontrada.");
     }
+
     public Pessoa buscarPessoa(String matricula) {
         for (int i = 0; i < contador; i++) {
             if (pessoas[i].getMatricula().equals(matricula)) {
@@ -67,6 +68,7 @@ public class Dados {
         System.out.println("Pessoa com matrícula " + matricula + " não encontrada.");
         return null;
     }
+
     public void atualizarPessoa(String matricula, Pessoa novaPessoa) {
         for (int i = 0; i < contador; i++) {
             if (pessoas[i].getMatricula().equals(matricula)) {
@@ -78,7 +80,7 @@ public class Dados {
     }
     public void listarPessoas() {
         for (int i = 0; i < contador; i++) {
-            System.out.println(pessoas[i].getMatricula() + " - " + pessoas[i].getNome() + " - " + pessoas[i].getEmail() + " - " + pessoas[i].getCargo() + " - " + (pessoas[i] instanceof Aluno ? ((Aluno) pessoas[i]).getTurma() : (pessoas[i] instanceof Funcionario ? ((Funcionario) pessoas[i]).getSetor() : "N/A")));
+            pessoas[i].imprimir();
         }
     }
 }

@@ -16,4 +16,10 @@ public class Funcionario extends Pessoa{
     public void setSetor(String novoSetor){
         setor=novoSetor;
     }
+
+    @Override
+    public void imprimir() {
+        super.imprimir();
+        System.out.printf("%s\n", setor);
+    }
 }

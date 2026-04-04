@@ -16,4 +16,10 @@ public class Aluno extends Pessoa{
     public void setTurma(String novaTurma){
         turma=novaTurma;
     }
+
+    @Override
+    public void imprimir() {
+        super.imprimir();
+        System.out.printf("%-4s\n", turma);
+    }
 }
