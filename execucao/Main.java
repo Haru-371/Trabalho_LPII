@@ -1,12 +1,26 @@
 
 package execucao;
-import crud.Dados;
-import java.io.FileNotFoundException;
 
-public class Main {
-    public static void main(String[] args) throws FileNotFoundException {
-        Dados dados = new Dados();
-        dados.leArquivo();
-        dados.listarPessoas();
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
+
+import view.tela1;
+
+
+
+public class Main extends javax.swing.JFrame {
+    public static void main(String args[]) {
+            SwingUtilities.invokeLater(new Runnable() {
+                @Override
+                public void run(){
+  
+                    tela1 tel = new tela1();
+
+                    tel.setVisible(true);
+                }
+            });        
+        }
     }
-}
+    
+ 
