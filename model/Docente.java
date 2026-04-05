@@ -10,4 +10,9 @@ public class Docente extends Pessoa{
         super.imprimir();
         System.out.printf("\n");
     }
+
+     @Override
+     public String toCSV() {
+        return super.toCSV() +  ";;";
+     }
 }

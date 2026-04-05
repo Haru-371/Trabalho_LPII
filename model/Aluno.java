@@ -22,4 +22,9 @@ public class Aluno extends Pessoa{
         super.imprimir();
         System.out.printf("%-4s\n", turma);
     }
+
+     @Override
+     public String toCSV() {
+        return super.toCSV() +  ";" + turma + ";";
+     }
 }

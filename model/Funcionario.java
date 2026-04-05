@@ -22,4 +22,9 @@ public class Funcionario extends Pessoa{
         super.imprimir();
         System.out.printf("%s\n", setor);
     }
+
+    @Override
+     public String toCSV() {
+        return super.toCSV() +  ";;" + setor;
+     }
 }

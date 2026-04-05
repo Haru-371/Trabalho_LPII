@@ -20,19 +20,15 @@ public class Pessoa{
     public String getMatricula(){
         return matricula;
     }
-
     public String getNome(){
         return nome;
     }
-
     public String getEmail(){
         return email;
     }
-
     public String getSenha(){
         return senha;
     }
-
     public String getCargo(){
         return cargo;
     }
@@ -41,24 +37,24 @@ public class Pessoa{
     public void setMatricula(String novaMatricula){
         matricula=novaMatricula;
     }
-
     public void setNome(String novoNome){
         nome=novoNome;
     }
-
     public void setEmail(String novoEmail){
         email=novoEmail;
     }
-
     public void setSenha(String novaSenha){
         senha=novaSenha;
     }
-
     public void setCargo(String novoCargo){
         cargo=novoCargo;
     }
 
     public void imprimir() {
         System.out.printf("%-7s %-22s %-33s %-12s %-10s",matricula, nome, email, senha, cargo);
+    }
+
+    public String toCSV() {
+        return matricula + ";" + nome + ";" + email + ";" + senha + ";" + cargo;
     }
 }

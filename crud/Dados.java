@@ -3,6 +3,7 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 import model.*;
+
 public class Dados {
     //Atributos
     private Pessoa[] pessoas;
@@ -40,7 +41,42 @@ public class Dados {
         }
         sc.close();
     }
-    public void adicionaPessoa(Pessoa pessoa) {
+    
+    private Pessoa pedirDadosNovapessoa() {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Matrícula: ");
+        String matricula = sc.nextLine();
+        System.out.print("Nome: ");
+        String nome = sc.nextLine();
+        System.out.print("Email: ");
+        String email = sc.nextLine();
+        System.out.print("Senha: ");
+        String senha = sc.nextLine();
+        System.out.print("Cargo: ");
+        String cargo = sc.nextLine();
+        System.out.print("Turma: ");
+        String turma = sc.nextLine();
+        System.out.print("Setor: ");
+        String setor = sc.nextLine();
+
+        Pessoa novapessoa;
+
+        if (cargo.equals("Discente")) {
+            novapessoa = new Aluno(matricula, nome, email, senha, cargo, turma);
+        } 
+        else if (cargo.equals("Geral")) {
+            novapessoa = new Funcionario(matricula, nome, email, senha, cargo, setor);
+        } 
+        else {
+            novapessoa = new Docente(matricula, nome, email, senha, cargo);
+        }
+
+        return novapessoa;
+    }
+
+    private void adicionaPessoaArray(Pessoa pessoa) {
         if (contador < pessoas.length) {
             pessoas[contador] = pessoa;
             contador++;
@@ -48,6 +84,14 @@ public class Dados {
             System.out.println("Limite de pessoas atingido.");
         }
     }
+
+    public Pessoa adicionaPessoa(){
+        Pessoa novapessoa = pedirDadosNovapessoa();
+        adicionaPessoaArray(novapessoa);
+
+        return novapessoa;
+    }
+
     public void removerPessoa(String matricula) {
         for (int i = 0; i < contador; i++) {
             if (pessoas[i].getMatricula().equals(matricula)) {
@@ -59,6 +103,16 @@ public class Dados {
         System.out.println("Pessoa com matrícula " + matricula + " não encontrada.");
     }
 
+    public void atualizarPessoa(String matricula, Pessoa novaPessoa) {
+        for (int i = 0; i < contador; i++) {
+            if (pessoas[i].getMatricula().equals(matricula)) {
+                pessoas[i] = novaPessoa;
+                return;
+            }
+        }
+        System.out.println("Pessoa com matrícula " + matricula + " não encontrada.");
+    }
+    
     public Pessoa buscarPessoa(String matricula) {
         for (int i = 0; i < contador; i++) {
             if (pessoas[i].getMatricula().equals(matricula)) {
@@ -69,15 +123,6 @@ public class Dados {
         return null;
     }
 
-    public void atualizarPessoa(String matricula, Pessoa novaPessoa) {
-        for (int i = 0; i < contador; i++) {
-            if (pessoas[i].getMatricula().equals(matricula)) {
-                pessoas[i] = novaPessoa;
-                return;
-            }
-        }
-        System.out.println("Pessoa com matrícula " + matricula + " não encontrada.");
-    }
     public void listarPessoas() {
         for (int i = 0; i < contador; i++) {
             pessoas[i].imprimir();
