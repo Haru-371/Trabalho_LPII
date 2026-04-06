@@ -42,39 +42,38 @@ public class Dados {
         sc.close();
     }
     
-    private Pessoa pedirDadosNovapessoa() {
+    // private Pessoa pedirDadosNovapessoa() {
 
-        Scanner sc = new Scanner(System.in);
+    //     Scanner sc = new Scanner(System.in);
 
-        System.out.print("Matrícula: ");
-        String matricula = sc.nextLine();
-        System.out.print("Nome: ");
-        String nome = sc.nextLine();
-        System.out.print("Email: ");
-        String email = sc.nextLine();
-        System.out.print("Senha: ");
-        String senha = sc.nextLine();
-        System.out.print("Cargo: ");
-        String cargo = sc.nextLine();
-        System.out.print("Turma: ");
-        String turma = sc.nextLine();
-        System.out.print("Setor: ");
-        String setor = sc.nextLine();
+    //     System.out.print("Matrícula: ");
+    //     String matricula = sc.nextLine();
+    //     System.out.print("Nome: ");
+    //     String nome = sc.nextLine();
+    //     System.out.print("Email: ");
+    //     String email = sc.nextLine();
+    //     System.out.print("Senha: ");
+    //     String senha = sc.nextLine();
+    //     System.out.print("Cargo: ");
+    //     String cargo = sc.nextLine();
+    //     System.out.print("Turma: ");
+    //     String turma = sc.nextLine();
+    //     System.out.print("Setor: ");
+    //     String setor = sc.nextLine();
+    //     Pessoa novapessoa;
 
-        Pessoa novapessoa;
+    //     if (cargo.equals("Discente")) {
+    //         novapessoa = new Aluno(matricula, nome, email, senha, cargo, turma);
+    //     } 
+    //     else if (cargo.equals("Geral")) {
+    //         novapessoa = new Funcionario(matricula, nome, email, senha, cargo, setor);
+    //     } 
+    //     else {
+    //         novapessoa = new Docente(matricula, nome, email, senha, cargo);
+    //     }
 
-        if (cargo.equals("Discente")) {
-            novapessoa = new Aluno(matricula, nome, email, senha, cargo, turma);
-        } 
-        else if (cargo.equals("Geral")) {
-            novapessoa = new Funcionario(matricula, nome, email, senha, cargo, setor);
-        } 
-        else {
-            novapessoa = new Docente(matricula, nome, email, senha, cargo);
-        }
-
-        return novapessoa;
-    }
+    //     return novapessoa;
+    // }
 
     private void adicionaPessoaArray(Pessoa pessoa) {
         if (contador < pessoas.length) {
@@ -85,12 +84,12 @@ public class Dados {
         }
     }
 
-    public Pessoa adicionaPessoa(){
-        Pessoa novapessoa = pedirDadosNovapessoa();
-        adicionaPessoaArray(novapessoa);
+    // public Pessoa adicionaPessoa(){
+    //     Pessoa novapessoa = pedirDadosNovapessoa();
+    //     adicionaPessoaArray(novapessoa);
 
-        return novapessoa;
-    }
+    //     return novapessoa;
+    // }
 
     public void removerPessoa(String matricula) {
         for (int i = 0; i < contador; i++) {

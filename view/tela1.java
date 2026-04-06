@@ -1,9 +1,11 @@
 package view;
 
-public class tela1 extends javax.swing.JFrame {
+import crud.Dados;
+
+public class tela1 extends javax.swing.JFrame implements java.awt.event.ActionListener {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(tela1.class.getName());
-
+    private Dados repositorio = new Dados();
   
     public tela1() {
         initComponents();
@@ -11,16 +13,21 @@ public class tela1 extends javax.swing.JFrame {
 
   
     @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">                          
+                            
     private void initComponents() {
 
         labelTitulo = new javax.swing.JLabel();
         labelEscolhaFuncao = new javax.swing.JLabel();
         panelBotoes = new javax.swing.JPanel();
-        buttonAdicionar = new javax.swing.JButton();
-        buttonRemover = new javax.swing.JButton();
-        buttonVisualizar = new javax.swing.JButton();
-        buttonModificar = new javax.swing.JButton();
+        // buttonAdicionar = new javax.swing.JButton();
+        // buttonRemover = new javax.swing.JButton();
+        // buttonVisualizar = new javax.swing.JButton();
+        // buttonModificar = new javax.swing.JButton();
+        buttonAdicionar.addActionListener(this);
+        buttonRemover.addActionListener(this);
+        buttonVisualizar.addActionListener(this);
+        buttonModificar.addActionListener(this);
+
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setAutoRequestFocus(false);
@@ -108,8 +115,24 @@ public class tela1 extends javax.swing.JFrame {
     }// </editor-fold>                        
 
     private void buttonAdicionarActionPerformed(java.awt.event.ActionEvent evt) {                                                
-        // TODO add your handling code here:
-    }                                               
+         TelaCadastro telaCadastro = new TelaCadastro(repositorio);
+        telaCadastro.setVisible(true);
+    } 
+    @Override
+public void actionPerformed(java.awt.event.ActionEvent e) {
+    // Verifica se o clique veio do botão Adicionar
+    if (e.getSource() == buttonAdicionar) {
+        abrirTelaCadastro();
+    } 
+    // Você pode adicionar os outros botões depois:
+    // else if (e.getSource() == buttonRemover) { ... }
+}
+
+// Criamos um método simples para organizar o código
+private void abrirTelaCadastro() {
+    TelaCadastro telaCad = new TelaCadastro(repositorio);
+    telaCad.setVisible(true);
+}                                              
 
     public static void main(String args[]) {
    
