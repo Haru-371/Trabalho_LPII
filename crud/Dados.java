@@ -83,7 +83,7 @@ public class Dados {
         for (int i = 0; i < contador; i++) {
             if (pessoas[i].getMatricula().equals(matricula)) {
                 pessoas[i] = novaPessoa;
-                crud.modificaPessoaArquivo(novaPessoa);
+                crud.modificaPessoaArquivo(novaPessoa, matricula);
                 return;
             }
         }

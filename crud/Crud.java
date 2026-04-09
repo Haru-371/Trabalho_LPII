@@ -75,16 +75,18 @@ public class Crud {
             // Mantém a primeira linha
             if (linha.startsWith("matrícula")) {
                 novoConteudo += linha + "\n";
+            }else{
+                String[] dados = linha.split(";");
+
+                // Verifica a matrícula (primeira coluna)
+                if(dados[0].equals(matricula)){
+                    novoConteudo += novalinha + "\n";
+                }else {
+                    novoConteudo += linha + "\n";
+                }
             }
 
-            String[] dados = linha.split(";");
-
-            // Verifica a matrícula (primeira coluna)
-            if(dados[0].equals(matricula)){
-                novoConteudo += novalinha + "\n";
-            }else {
-                novoConteudo += linha + "\n";
-            }
+            
         }
         return novoConteudo;
     }
@@ -114,7 +116,12 @@ public class Crud {
             System.out.println("não adicionada");
         }
     }
-    public void modificaPessoaArquivo(Pessoa pessoa){
-        mudaLinha(pessoa.getMatricula(), pessoa.toCSV());
+    public void modificaPessoaArquivo(Pessoa pessoa, String matricula){
+        String arquivoNovo = mudaLinha(matricula, pessoa.toCSV());
+        if(modificaArquivo(arquivoNovo)){
+            System.out.println("pessoa modificada");
+        }else{
+            System.out.println("ERRO AO MODIFICAR");
+        }
     }
 }
