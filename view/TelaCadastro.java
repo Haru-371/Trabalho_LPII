@@ -72,8 +72,6 @@ public class TelaCadastro extends JFrame implements java.awt.event.ActionListene
         String cargo = (String) comboCargo.getSelectedItem();
         
         Pessoa novaPessoa;
-
-        // Lógica para criar o tipo certo de objeto (igual ao seu Dados.java)
         if (cargo.equals("Discente")) {
             novaPessoa = new Aluno(matricula, nome, email, senha, cargo, txtTurma.getText());
         } else if (cargo.equals("Geral")) {
@@ -83,7 +81,8 @@ public class TelaCadastro extends JFrame implements java.awt.event.ActionListene
         }
 
         // Salva no Array da classe Dados
-        //dadosReferencia.adicionaPessoaArray(novaPessoa);
+        dadosReferencia.adicionaPessoaArray(novaPessoa);
+
         
         JOptionPane.showMessageDialog(this, "Cadastrado com sucesso!");
         this.dispose(); // Fecha a tela de cadastro

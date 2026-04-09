@@ -48,14 +48,17 @@ public class tela1 extends JFrame implements java.awt.event.ActionListener {
 
         buttonRemover.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         buttonRemover.setText("Remover");
+        buttonRemover.addActionListener(this);
         painelBaixo.add(buttonRemover);
 
         buttonVisualizar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         buttonVisualizar.setText("Visualizar");
+        buttonVisualizar.addActionListener(this);
         painelBaixo.add(buttonVisualizar);
 
         buttonModificar.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         buttonModificar.setText("Modificar");
+        buttonModificar.addActionListener(this);
         painelBaixo.add(buttonModificar);
         
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -76,14 +79,22 @@ public class tela1 extends JFrame implements java.awt.event.ActionListener {
         if (e.getSource() == buttonAdicionar) {
             abrirTelaCadastro();
         } 
-        // adicionar os outros botões :
-        // else if (e.getSource() == buttonRemover) { ... }
+        if (e.getSource() == buttonRemover) {
+            //abrirTelaRemocao();
+        }
+        if (e.getSource() == buttonVisualizar) {
+            //abrirTelaVisualizacao();
+        }
+        if (e.getSource() == buttonModificar) {
+            //abrirTelaModificacao();
+        }
     }
 
 
     private void abrirTelaCadastro() {
         TelaCadastro telaCad = new TelaCadastro(repositorio);
         telaCad.setVisible(true);
-    }                                              
+    }               
+                             
             
 }

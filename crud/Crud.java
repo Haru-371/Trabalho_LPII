@@ -9,21 +9,25 @@ import model.*;
 
 public class Crud {
 
-    private String leArquivotodo() throws IOException {
-        FileReader fr = new FileReader("pessoal.csv"); 
-        BufferedReader in = new BufferedReader(fr);
-
+    private String leArquivotodo() {
         String conteudo = "";
         String linha;
+        try {
+            FileReader fr = new FileReader("pessoal.csv"); 
+            BufferedReader in = new BufferedReader(fr);
 
-        while ((linha = in.readLine()) != null) {
-            conteudo += linha + "\n";
+            while ((linha = in.readLine()) != null) {
+                conteudo += linha + "\n";
+            }
+
+            in.close();
+        } catch (Exception e) {
+            System.out.println("Erro função: leArquivoTodo");
         }
-
-        in.close();
+        
         return conteudo;
     }
-    private String tirarLinha(String matricula) throws IOException {
+    private String tirarLinha(String matricula) {
         String arquivo = leArquivotodo();
 
         String[] linhas = arquivo.split("\n");
@@ -60,20 +64,43 @@ public class Crud {
             return false;
         }
     }
-    
+    private String mudaLinha(String matricula, String novalinha){
+        String arquivo = leArquivotodo();
 
-    public void imprimirArquivo() throws IOException{
+        String[] linhas = arquivo.split("\n");
+        String novoConteudo = "";
+
+        for (String linha : linhas) {
+
+            // Mantém a primeira linha
+            if (linha.startsWith("matrícula")) {
+                novoConteudo += linha + "\n";
+            }
+
+            String[] dados = linha.split(";");
+
+            // Verifica a matrícula (primeira coluna)
+            if(dados[0].equals(matricula)){
+                novoConteudo += novalinha + "\n";
+            }else {
+                novoConteudo += linha + "\n";
+            }
+        }
+        return novoConteudo;
+    }
+
+    public void imprimirArquivo(){
         String arquivo = leArquivotodo();
             System.out.println(arquivo);
         
     }
-    public void deletarPessoaArquivo(String matricula) throws IOException{
+    public void deletarPessoaArquivo(String matricula){
         String novoarquivo = tirarLinha(matricula);
         modificaArquivo(novoarquivo);
 
         System.out.println("pessoa retirada");
     }
-    public void adicionaPessoaArquivo(Pessoa pessoa) throws IOException {
+    public void adicionaPessoaArquivo(Pessoa pessoa){
         String arqantigo = leArquivotodo();
         String linhanova = pessoa.toCSV();
 
@@ -87,5 +114,7 @@ public class Crud {
             System.out.println("não adicionada");
         }
     }
-
+    public void modificaPessoaArquivo(Pessoa pessoa){
+        mudaLinha(pessoa.getMatricula(), pessoa.toCSV());
+    }
 }
