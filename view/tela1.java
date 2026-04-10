@@ -1,9 +1,8 @@
 package view;
 
-import javax.swing.*;
-import java.awt.*;
-
 import crud.Dados;
+import java.awt.*;
+import javax.swing.*;
 
 public class tela1 extends JFrame implements java.awt.event.ActionListener {
 
@@ -80,7 +79,7 @@ public class tela1 extends JFrame implements java.awt.event.ActionListener {
             abrirTelaCadastro();
         } 
         if (e.getSource() == buttonRemover) {
-            //abrirTelaRemocao();
+            abrirTelaRemocao();
         }
         if (e.getSource() == buttonVisualizar) {
             //abrirTelaVisualizacao();
@@ -94,7 +93,12 @@ public class tela1 extends JFrame implements java.awt.event.ActionListener {
     private void abrirTelaCadastro() {
         TelaCadastro telaCad = new TelaCadastro(repositorio);
         telaCad.setVisible(true);
-    }               
+    }            
+
+    private void abrirTelaRemocao() {
+        TelaDeletar telaDel = new TelaDeletar(repositorio);
+        telaDel.setVisible(true);
+    }   
                              
             
 }

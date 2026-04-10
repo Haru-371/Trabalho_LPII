@@ -7,7 +7,7 @@ public class Dados {
     //Atributos
     private Pessoa[] pessoas;
     private int contador;
-    private Crud crud;
+    public Crud crud;
 
     private boolean pessoaExiste(String matricula) {
         for (int i = 0; i < contador; i++) {
@@ -71,14 +71,24 @@ public class Dados {
     public void removerPessoa(String matricula) {
         for (int i = 0; i < contador; i++) {
             if (pessoas[i].getMatricula().equals(matricula)) {
-                pessoas[contador - 1] = null; // Limpa a última posição
+                
+                // desloca os elementos
+                for (int j = i; j < contador - 1; j++) {
+                    pessoas[j] = pessoas[j + 1];
+                }
+
+                pessoas[contador - 1] = null;
                 contador--;
+
+                crud.deletarPessoaArquivo(matricula);
+
+                System.out.println("Pessoa removida.");
                 return;
             }
-        }
-        System.out.println("Pessoa com matrícula " + matricula + " não encontrada.");
-        crud.deletarPessoaArquivo(matricula);
     }
+
+    System.out.println("Pessoa com matrícula " + matricula + " não encontrada.");
+}
     public void atualizarPessoa(String matricula, Pessoa novaPessoa) {
         for (int i = 0; i < contador; i++) {
             if (pessoas[i].getMatricula().equals(matricula)) {
