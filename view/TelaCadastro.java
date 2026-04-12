@@ -68,6 +68,13 @@ public class TelaCadastro extends JFrame implements java.awt.event.ActionListene
         String matricula = txtMatricula.getText();
         String nome = txtNome.getText();
         String email = txtEmail.getText();
+        if(!email.contains("@")){
+            JOptionPane.showMessageDialog(this, 
+            "E-mail inválido! O email deve conter @.", 
+            "Erro de Validação", 
+            JOptionPane.WARNING_MESSAGE);
+            return;
+        }
         String senha = txtSenha.getText();
         String cargo = (String) comboCargo.getSelectedItem();
         
@@ -84,7 +91,9 @@ public class TelaCadastro extends JFrame implements java.awt.event.ActionListene
         dadosReferencia.adicionaPessoaArray(novaPessoa);
 
         
-        JOptionPane.showMessageDialog(this, "Cadastrado com sucesso!");
+        JOptionPane.showMessageDialog(this, "Cadastrado com sucesso!",
+         "Usuário Cadastrado", JOptionPane.INFORMATION_MESSAGE
+        );
         this.dispose(); 
     }
 }
