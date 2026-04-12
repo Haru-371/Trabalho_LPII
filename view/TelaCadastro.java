@@ -66,6 +66,13 @@ public class TelaCadastro extends JFrame implements java.awt.event.ActionListene
 
     private void salvarAcao() {
         String matricula = txtMatricula.getText();
+        if(dadosReferencia.matriculaExiste(matricula)){
+            JOptionPane.showMessageDialog(this, 
+            "Essa matrícula já foi cadastrada!", 
+            "Erro de Validação", 
+            JOptionPane.WARNING_MESSAGE);
+            return;
+        }
         String nome = txtNome.getText();
         String email = txtEmail.getText();
         if(!email.contains("@")){

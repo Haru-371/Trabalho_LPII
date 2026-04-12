@@ -9,6 +9,15 @@ public class Dados {
     private int contador;
     public Crud crud;
 
+    public boolean matriculaExiste(String matricula){
+        for (int i = 0; i < contador; i++) {
+            if (pessoas[i].getMatricula().equals(matricula)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private boolean pessoaExiste(String matricula) {
         for (int i = 0; i < contador; i++) {
             if (pessoas[i].getMatricula().equals(matricula)) {
