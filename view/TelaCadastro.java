@@ -18,7 +18,7 @@ public class TelaCadastro extends JFrame implements java.awt.event.ActionListene
     @Override
     public void actionPerformed(java.awt.event.ActionEvent e) {
         if (e.getSource() == btnSalvar) {
-            salvarAcao(); // Chama aquele método que cria o Aluno/Docente
+            salvarAcao();
         }
     }
 
@@ -80,11 +80,11 @@ public class TelaCadastro extends JFrame implements java.awt.event.ActionListene
             novaPessoa = new Docente(matricula, nome, email, senha, cargo);
         }
 
-        // Salva no Array da classe Dados
+        
         dadosReferencia.adicionaPessoaArray(novaPessoa);
 
         
         JOptionPane.showMessageDialog(this, "Cadastrado com sucesso!");
-        this.dispose(); // Fecha a tela de cadastro
+        this.dispose(); 
     }
 }

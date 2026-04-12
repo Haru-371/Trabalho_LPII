@@ -1,7 +1,7 @@
 
 package execucao;
 import javax.swing.SwingUtilities;
-import view.tela1;
+import view.telaInicial;
 
 
 
@@ -10,7 +10,7 @@ public class Main extends javax.swing.JFrame {
             SwingUtilities.invokeLater(new Runnable() {
                 @Override
                 public void run(){
-                    tela1 tel = new tela1();
+                    telaInicial tel = new telaInicial();
                     tel.setVisible(true);
                 }
             });  

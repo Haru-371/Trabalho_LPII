@@ -4,7 +4,7 @@ import crud.Dados;
 import java.awt.*;
 import javax.swing.*;
 
-public class tela1 extends JFrame implements java.awt.event.ActionListener {
+public class telaInicial extends JFrame implements java.awt.event.ActionListener {
 
     private javax.swing.JButton buttonAdicionar, buttonModificar, buttonRemover, buttonVisualizar;
     private javax.swing.JLabel labelEscolhaFuncao, labelTitulo;
@@ -12,7 +12,7 @@ public class tela1 extends JFrame implements java.awt.event.ActionListener {
     
     private Dados repositorio = new Dados();
   
-    public tela1() {
+    public telaInicial() {
         initComponents();
     }
                             
