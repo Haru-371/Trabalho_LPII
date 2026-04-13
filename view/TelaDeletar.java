@@ -1,9 +1,9 @@
 package view;
 
 import crud.Dados;
-import model.*;
 import javax.swing.*;
 import java.awt.*;
+
 public class TelaDeletar extends JFrame implements java.awt.event.ActionListener {
     private JTextField txtMatricula;
     private javax.swing.JButton btnDeletar;
@@ -13,6 +13,7 @@ public class TelaDeletar extends JFrame implements java.awt.event.ActionListener
         this.dadosReferencia = dados;
         initComponents();
     }
+    
     @Override
     public void actionPerformed(java.awt.event.ActionEvent e) {
         if (e.getSource() == btnDeletar) {
@@ -36,6 +37,6 @@ public class TelaDeletar extends JFrame implements java.awt.event.ActionListener
 
     private void deletarAcao() {
         String matricula = txtMatricula.getText();
-        dadosReferencia.crud.deletarPessoaArquivo(matricula); // Deleta do arquivo
+        dadosReferencia.removerPessoa(matricula);; // Deleta do arquivo
     }
 }

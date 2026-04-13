@@ -7,7 +7,7 @@ public class Dados {
     //Atributos
     private Pessoa[] pessoas;
     private int contador;
-    public Crud crud;
+    private Crud crud;
 
     public boolean matriculaExiste(String matricula){
         for (int i = 0; i < contador; i++) {
@@ -18,14 +18,6 @@ public class Dados {
         return false;
     }
 
-    private boolean pessoaExiste(String matricula) {
-        for (int i = 0; i < contador; i++) {
-            if (pessoas[i].getMatricula().equals(matricula)) {
-                return true;
-            }
-        }
-        return false;
-    }
 
     public Dados() {
         pessoas = new Pessoa[400];
@@ -64,12 +56,13 @@ public class Dados {
         }
         
     }
+    
     public void adicionaPessoaArray(Pessoa pessoa) {
         if (contador > pessoas.length) {
             System.out.println("Limite de pessoas atingido.");
             return;
         }
-        if(pessoaExiste(pessoa.getMatricula())){
+        if(matriculaExiste(pessoa.getMatricula())){
             System.out.println("Já existe alguém com essa matrícula");
             return;
         }
@@ -78,6 +71,10 @@ public class Dados {
         crud.adicionaPessoaArquivo(pessoa);
     }
     public void removerPessoa(String matricula) {
+        if(!matriculaExiste(matricula)){
+            System.out.println("Pessoa com matrícula " + matricula + " não encontrada.");
+            return;
+        }
         for (int i = 0; i < contador; i++) {
             if (pessoas[i].getMatricula().equals(matricula)) {
                 
@@ -94,10 +91,8 @@ public class Dados {
                 System.out.println("Pessoa removida.");
                 return;
             }
+        }
     }
-
-    System.out.println("Pessoa com matrícula " + matricula + " não encontrada.");
-}
     public void atualizarPessoa(String matricula, Pessoa novaPessoa) {
         for (int i = 0; i < contador; i++) {
             if (pessoas[i].getMatricula().equals(matricula)) {

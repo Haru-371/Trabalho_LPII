@@ -10,10 +10,11 @@ public class telaInicial extends JFrame implements java.awt.event.ActionListener
     private javax.swing.JLabel labelEscolhaFuncao, labelTitulo;
     private javax.swing.JPanel painelTopo, painelBaixo, painelPrincipal;
     
-    private Dados repositorio = new Dados();
+    private Dados repositorio;
   
-    public telaInicial() {
+    public telaInicial( Dados repositorio) {
         initComponents();
+        this.repositorio = repositorio;
     }
                             
     private void initComponents() {

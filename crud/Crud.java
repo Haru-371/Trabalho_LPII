@@ -38,14 +38,15 @@ public class Crud {
             // Mantém a primeira linha
             if (linha.startsWith("matrícula")) {
                 novoConteudo += linha + "\n";
+            }else{
+                String[] dados = linha.split(";");
+
+                if (!dados[0].equals(matricula)) {
+                    novoConteudo += linha + "\n";
+                }
             }
 
-            String[] dados = linha.split(";");
-
-            // Verifica a matrícula (primeira coluna)
-            if (!dados[0].equals(matricula)) {
-                novoConteudo += linha + "\n";
-            }
+            
         }
         return novoConteudo;
     
