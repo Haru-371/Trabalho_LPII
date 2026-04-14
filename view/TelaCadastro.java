@@ -48,7 +48,7 @@ public class TelaCadastro extends JFrame implements java.awt.event.ActionListene
         add(new JLabel("Cargo:"));
         comboCargo = new JComboBox<>(new String[]{"Discente", "Geral", "Docente"});
         add(comboCargo);
-
+        
         add(new JLabel("Turma (Só Aluno):"));
         txtTurma = new JTextField();
         add(txtTurma);
@@ -65,6 +65,16 @@ public class TelaCadastro extends JFrame implements java.awt.event.ActionListene
     }
 
     private void salvarAcao() {
+        if(txtMatricula.getText().isEmpty()||
+        txtNome.getText().isEmpty()||
+        txtEmail.getText().isEmpty()||
+        txtSenha.getText().isEmpty()){
+            JOptionPane.showMessageDialog(this, 
+            "Este campo é obrigatório!", 
+            "Campo vazio", 
+            JOptionPane.WARNING_MESSAGE);
+            return;
+        }
         String matricula = txtMatricula.getText();
         if(dadosReferencia.matriculaExiste(matricula)){
             JOptionPane.showMessageDialog(this, 
@@ -88,8 +98,22 @@ public class TelaCadastro extends JFrame implements java.awt.event.ActionListene
         Pessoa novaPessoa;
         if (cargo.equals("Discente")) {
             novaPessoa = new Aluno(matricula, nome, email, senha, cargo, txtTurma.getText());
+            if(txtTurma.getText().isEmpty()){
+                JOptionPane.showMessageDialog(this, 
+                "O campo de turma é obrigatório!", 
+                "Campo vazio", 
+                JOptionPane.WARNING_MESSAGE);
+                return;
+            }
         } else if (cargo.equals("Geral")) {
             novaPessoa = new Funcionario(matricula, nome, email, senha, cargo, txtSetor.getText());
+            if(txtSetor.getText().isEmpty()){
+                JOptionPane.showMessageDialog(this, 
+                "O campo de setor é obrigatório!", 
+                "Campo vazio", 
+                JOptionPane.WARNING_MESSAGE);
+                return;
+            }
         } else {
             novaPessoa = new Docente(matricula, nome, email, senha, cargo);
         }
