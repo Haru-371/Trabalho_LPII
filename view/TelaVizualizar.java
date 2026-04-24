@@ -1,7 +1,6 @@
 package view;
 
 import crud.Dados;
-import model.Pessoa;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
@@ -24,12 +23,12 @@ public class TelaVizualizar extends JFrame {
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
 
-        String[] colunas = {"Matrícula", "Nome", "Email", "Cargo"};
+        String[] colunas = {"Matrícula", "Nome", "Email", "Cargo", "turma", "setor"};
         
         modelo = new DefaultTableModel(colunas, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
-                return false; // Torna a tabela apenas leitura
+                return false;
             }
         };
 
@@ -41,18 +40,32 @@ public class TelaVizualizar extends JFrame {
     }
 
     public void preencherTabela() {
-
         modelo.setRowCount(0);
-        dadosReferencia.leArquivo();
+        try {
+            java.io.File arquivo = new java.io.File("pessoal.csv");
+            java.util.Scanner sc = new java.util.Scanner(arquivo);
+            
+            if (sc.hasNextLine()){
+                sc.nextLine();
+            } 
 
-        for (Pessoa p : dadosReferencia.getListaPessoas()) {
-            Object[] linha = {
-                p.getMatricula(),
-                p.getNome(),
-                p.getEmail(),
-                p.getCargo()
-            };
-            modelo.addRow(linha); 
+            while (sc.hasNextLine()) {
+                String linhaTxt = sc.nextLine();
+                String[] dados = linhaTxt.split(";", -1);
+                
+                String[] linhaTabela = {
+                    dados[0], // matricula
+                    dados[1], // nome
+                    dados[2], // email
+                    dados[4], // cargo
+                    dados[5].isEmpty() ? "-" : dados[5], // turma
+                    dados[6].isEmpty() ? "-" : dados[6]  // setor
+                };
+                modelo.addRow(linhaTabela);
+            }
+            sc.close();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Erro ao carregar a tabela.");
         }
-    }
+    }      
 }

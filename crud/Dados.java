@@ -1,6 +1,5 @@
 package crud;
 import java.io.File;
-import java.util.ArrayList;
 import java.util.Scanner;
 import model.*;
 
@@ -111,11 +110,5 @@ public class Dados {
             pessoas[i].imprimir();
         }
     }
-    public ArrayList<Pessoa> getListaPessoas() {
-        ArrayList<Pessoa> lista = new ArrayList<>();
-        for (int i = 0; i < contador; i++) {
-            lista.add(pessoas[i]);
-        }
-        return lista;
-    }
+    
 }
