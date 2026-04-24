@@ -1,26 +1,22 @@
 package view;
 
 import crud.Dados;
-import model.*;
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
+import model.*;
 
 public class TelaCadastro extends JFrame implements java.awt.event.ActionListener {
     private JTextField txtMatricula, txtNome, txtEmail, txtSenha, txtTurma, txtSetor;
     private JComboBox<String> comboCargo;
     private javax.swing.JButton btnSalvar;
+    private JLabel lbTurma, lbSetor;
     private Dados dadosReferencia; // Para salvar os dados na lista principal
 
     public TelaCadastro(Dados dados) {
         this.dadosReferencia = dados;
         initComponents();
     }
-    @Override
-    public void actionPerformed(java.awt.event.ActionEvent e) {
-        if (e.getSource() == btnSalvar) {
-            salvarAcao();
-        }
-    }
+    
 
     private void initComponents() {
         setTitle("Cadastro de Pessoa");
@@ -47,17 +43,26 @@ public class TelaCadastro extends JFrame implements java.awt.event.ActionListene
 
         add(new JLabel("Cargo:"));
         comboCargo = new JComboBox<>(new String[]{"Discente", "Geral", "Docente"});
+        comboCargo.addActionListener(this);
         add(comboCargo);
-        
-        add(new JLabel("Turma (Só Aluno):"));
+    
+        lbTurma = new JLabel("Turma:");
+        add(lbTurma);
         txtTurma = new JTextField();
         add(txtTurma);
-
-        add(new JLabel("Setor (Só Func.):"));
+        
+        lbSetor = new JLabel("Setor:");
+        add(lbSetor);
         txtSetor = new JTextField();
         add(txtSetor);
 
+        lbTurma.setVisible(false);
+        txtTurma.setVisible(false);
+        lbSetor.setVisible(false);
+        txtSetor.setVisible(false);
+ 
         this.add(btnSalvar);
+        btnSalvar.setVisible(false);
         
 
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -127,4 +132,35 @@ public class TelaCadastro extends JFrame implements java.awt.event.ActionListene
         );
         this.dispose(); 
     }
+
+
+    @Override
+    public void actionPerformed(java.awt.event.ActionEvent e) {
+        if (e.getSource() == btnSalvar) {
+            salvarAcao();
+        }
+        if (e.getSource() == comboCargo){
+            abrirTelaEspecifica();
+        }
+    }
+
+    private void abrirTelaEspecifica(){
+        String cargo = (String) comboCargo.getSelectedItem();
+
+        lbTurma.setVisible(false);
+        txtTurma.setVisible(false);
+        lbSetor.setVisible(false);
+        txtSetor.setVisible(false);
+        btnSalvar.setVisible(true);
+
+        if (cargo.equals("Discente")) {
+            txtTurma.setVisible(true);
+            lbTurma.setVisible(true);
+        } else if (cargo.equals("Geral")) {
+            txtSetor.setVisible(true);
+            lbSetor.setVisible(true);
+        }
+    }
+
 }
+

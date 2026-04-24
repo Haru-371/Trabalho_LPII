@@ -1,8 +1,8 @@
 package view;
 
 import crud.Dados;
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
 
 public class TelaDeletar extends JFrame implements java.awt.event.ActionListener {
     private JTextField txtMatricula;
@@ -25,6 +25,7 @@ public class TelaDeletar extends JFrame implements java.awt.event.ActionListener
         setTitle("Deletar Pessoa");
         setSize(300, 150);
         setLayout(new GridLayout(2, 2, 10, 10));
+        setLocationRelativeTo(null);
         btnDeletar = new javax.swing.JButton("Deletar Pessoa");
         btnDeletar.addActionListener(this);
         // Criando componentes
@@ -42,5 +43,6 @@ public class TelaDeletar extends JFrame implements java.awt.event.ActionListener
             "Pessoa removida!", 
             "remoção feita com sucesso", 
             JOptionPane.INFORMATION_MESSAGE);
+                this.dispose(); // Fecha a janela após a remoção
     }
 }
