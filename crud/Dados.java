@@ -110,5 +110,12 @@ public class Dados {
             pessoas[i].imprimir();
         }
     }
-    
+    public Pessoa buscarPorMatricula(String matricula) {
+    for (int i = 0; i < contador; i++) {
+        if (pessoas[i].getMatricula().equals(matricula)) {
+            return pessoas[i]; // achou
+        }
+    }
+    return null; // não achou
+}
 }

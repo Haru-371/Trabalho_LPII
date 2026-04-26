@@ -86,7 +86,7 @@ public class telaInicial extends JFrame implements java.awt.event.ActionListener
             abrirTelaVisualizacao();
         }
         if (e.getSource() == buttonModificar) {
-            //abrirTelaModificacao();
+            abrirTelaModificacao();
         }
     }
 
@@ -105,6 +105,10 @@ public class telaInicial extends JFrame implements java.awt.event.ActionListener
         TelaVizualizar telaView = new TelaVizualizar(repositorio);
         telaView.setVisible(true);
     }
-                             
+
+    private void abrirTelaModificacao(){
+        TelaModificar telaMod = new TelaModificar(repositorio);
+        telaMod.setVisible(true);
+    }                       
             
 }
