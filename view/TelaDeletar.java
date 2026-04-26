@@ -38,7 +38,14 @@ public class TelaDeletar extends JFrame implements java.awt.event.ActionListener
 
     private void deletarAcao() {
         String matricula = txtMatricula.getText();
-        dadosReferencia.removerPessoa(matricula);; // Deleta do arquivo
+        if (dadosReferencia.buscarPorMatricula(matricula) == null) {
+            JOptionPane.showMessageDialog(this, 
+            "Matrícula não encontrada! Verifique a matrícula e tente novamente.", 
+            "Erro de Validação", 
+            JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        dadosReferencia.removerPessoa(matricula); // Deleta do arquivo
         JOptionPane.showMessageDialog(this, 
             "Pessoa removida!", 
             "remoção feita com sucesso", 

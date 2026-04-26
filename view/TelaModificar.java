@@ -164,6 +164,13 @@ public class TelaModificar extends JFrame implements java.awt.event.ActionListen
             String matricula = txtMatricula.getText();
             String nome = txtNome.getText();
             String email = txtEmail.getText();
+            if(!email.contains("@")){
+                JOptionPane.showMessageDialog(this, 
+                "E-mail inválido! O email deve conter @.", 
+                "Erro de Validação", 
+                JOptionPane.WARNING_MESSAGE);
+            return;
+        }
             String senha = txtSenha.getText();
             String cargo = (String) comboCargo.getSelectedItem();
 
