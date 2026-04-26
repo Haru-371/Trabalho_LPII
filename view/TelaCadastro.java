@@ -75,7 +75,7 @@ public class TelaCadastro extends JFrame implements java.awt.event.ActionListene
         txtEmail.getText().isEmpty()||
         txtSenha.getText().isEmpty()){
             JOptionPane.showMessageDialog(this, 
-            "Este campo é obrigatório!", 
+            "Todos os campos são obrigatórios!", 
             "Campo vazio", 
             JOptionPane.WARNING_MESSAGE);
             return;

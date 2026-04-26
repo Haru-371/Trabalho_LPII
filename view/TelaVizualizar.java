@@ -7,12 +7,10 @@ import java.awt.*;
 
 public class TelaVizualizar extends JFrame {
 
-    private Dados dadosReferencia;
     private JTable tabela;
     private DefaultTableModel modelo;
 
     public TelaVizualizar(Dados dados) {
-        this.dadosReferencia = dados;
         initComponents();
         preencherTabela(); 
     }
@@ -22,10 +20,11 @@ public class TelaVizualizar extends JFrame {
         setSize(600, 400);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
-
+        //declarando os nomes das colunas da tabela
         String[] colunas = {"Matrícula", "Nome", "Email", "Cargo", "turma", "setor"};
         
         modelo = new DefaultTableModel(colunas, 0) {
+            //Fazendo as células não serem editáveis
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
@@ -40,11 +39,12 @@ public class TelaVizualizar extends JFrame {
     }
 
     public void preencherTabela() {
+        //Preenchendo a tabela com os dados do arquivo csv
         modelo.setRowCount(0);
         try {
             java.io.File arquivo = new java.io.File("pessoal.csv");
             java.util.Scanner sc = new java.util.Scanner(arquivo);
-            
+            //pula o cabeçalho
             if (sc.hasNextLine()){
                 sc.nextLine();
             } 
