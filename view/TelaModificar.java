@@ -7,7 +7,7 @@ import model.*;
 
 public class TelaModificar extends JFrame implements java.awt.event.ActionListener {
 
-    private JTextField txtMatricula, txtNome, txtEmail, txtSenha, txtTurma, txtSetor;
+    private JTextField txtMatriculaBusca, txtMatriculaEdicao, txtNome, txtEmail, txtSenha, txtTurma, txtSetor;
     private JComboBox<String> comboCargo;
     private JButton btnBuscar, btnSalvar;
     private JLabel lbTurma, lbSetor;
@@ -23,18 +23,27 @@ public class TelaModificar extends JFrame implements java.awt.event.ActionListen
     private void initComponents() {
         setTitle("Modificar Pessoa");
         setSize(400, 450);
-        setLayout(new GridLayout(9, 2, 10, 10));
+        setLayout(new GridLayout(0, 2, 10, 10));
 
-        // Matrícula + buscar
+        // Matrícula (busca)
         add(new JLabel("Matrícula:"));
-        txtMatricula = new JTextField();
-        add(txtMatricula);
+        txtMatriculaBusca = new JTextField();
+        add(txtMatriculaBusca);
 
         btnBuscar = new JButton("Buscar");
-        btnBuscar.addActionListener(this);
         add(btnBuscar);
-
+        btnBuscar.addActionListener(this);
         add(new JLabel(""));
+
+
+
+
+        // Matrícula (edição)
+        add(new JLabel("Matrícula:"));
+        txtMatriculaEdicao = new JTextField();
+        txtMatriculaEdicao.setEnabled(false);
+        add(txtMatriculaEdicao);
+
 
         // Nome
         add(new JLabel("Nome:"));
@@ -53,6 +62,7 @@ public class TelaModificar extends JFrame implements java.awt.event.ActionListen
         txtSenha = new JPasswordField();
         txtSenha.setEnabled(false);
         add(txtSenha);
+
 
         // Cargo
         add(new JLabel("Cargo:"));
@@ -105,7 +115,7 @@ public class TelaModificar extends JFrame implements java.awt.event.ActionListen
 
     //Busca os dados da pessoa e preenche os campos para edição
     private void buscarPessoa() {
-        String matricula = txtMatricula.getText();
+        String matricula = txtMatriculaBusca.getText();
 
         pessoaAtual = dadosReferencia.buscarPorMatricula(matricula);
 
@@ -113,6 +123,7 @@ public class TelaModificar extends JFrame implements java.awt.event.ActionListen
             txtNome.setText(pessoaAtual.getNome());
             txtEmail.setText(pessoaAtual.getEmail());
             txtSenha.setText(pessoaAtual.getSenha());
+            txtMatriculaEdicao.setText(pessoaAtual.getMatricula());
             comboCargo.setSelectedItem(pessoaAtual.getCargo());
 
             // habilitar edição
@@ -121,6 +132,7 @@ public class TelaModificar extends JFrame implements java.awt.event.ActionListen
             txtSenha.setEnabled(true);
             comboCargo.setEnabled(true);
             btnSalvar.setEnabled(true);
+            txtMatriculaEdicao.setEnabled(true);
 
             // mostrar campos corretos
             atualizarCamposVisiveis();
@@ -161,7 +173,6 @@ public class TelaModificar extends JFrame implements java.awt.event.ActionListen
 
     private void salvarAlteracoes() {
 
-            String matricula = txtMatricula.getText();
             String nome = txtNome.getText();
             String email = txtEmail.getText();
             if(!email.contains("@")){
@@ -174,20 +185,25 @@ public class TelaModificar extends JFrame implements java.awt.event.ActionListen
             String senha = txtSenha.getText();
             String cargo = (String) comboCargo.getSelectedItem();
 
+
+            String matriculaOriginal = pessoaAtual.getMatricula();
+            String novaMatricula = txtMatriculaEdicao.getText();
+
             Pessoa novaPessoa;
 
             if (cargo.equals("Discente")) {
-                novaPessoa = new Aluno(matricula, nome, email, senha, cargo, txtTurma.getText());
+                novaPessoa = new Aluno(novaMatricula, nome, email, senha, cargo, txtTurma.getText());
 
             } else if (cargo.equals("Geral")) {
-                novaPessoa = new Funcionario(matricula, nome, email, senha, cargo, txtSetor.getText());
+                novaPessoa = new Funcionario(novaMatricula, nome, email, senha, cargo, txtSetor.getText());
 
             } else {
-                novaPessoa = new Docente(matricula, nome, email, senha, cargo);
+                novaPessoa = new Docente(novaMatricula, nome, email, senha, cargo);
             }
 
-            // 🔥 ISSO resolve tudo (memória + CSV)
-            dadosReferencia.atualizarPessoa(matricula, novaPessoa);
+            dadosReferencia.atualizarPessoa(matriculaOriginal, novaPessoa);
+
+
 
             JOptionPane.showMessageDialog(this,
                     "Alterações salvas com sucesso!",
