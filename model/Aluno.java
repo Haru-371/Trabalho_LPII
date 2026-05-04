@@ -17,14 +17,8 @@ public class Aluno extends Pessoa{
         turma=novaTurma;
     }
 
-    @Override
-    public void imprimir() {
-        super.imprimir();
-        System.out.printf("%-4s\n", turma);
-    }
-
      @Override
-     public String toCSV() {
-        return super.toCSV() +  ";" + turma + ";";
+     public String toString() {
+        return super.toString() +  ";" + turma + ";";
      }
 }

@@ -17,14 +17,9 @@ public class Funcionario extends Pessoa{
         setor=novoSetor;
     }
 
-    @Override
-    public void imprimir() {
-        super.imprimir();
-        System.out.printf("%s\n", setor);
-    }
 
     @Override
-     public String toCSV() {
-        return super.toCSV() +  ";;" + setor;
+     public String toString() {
+        return super.toString() +  ";;" + setor;
      }
 }

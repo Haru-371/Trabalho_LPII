@@ -9,6 +9,12 @@ public class Dados {
     private int contador;
     private Crud crud;
 
+    public Dados() {
+        pessoas = new Pessoa[400];
+        contador = 0;
+        crud = new Crud();
+    }
+
     public boolean matriculaExiste(String matricula){
         for (int i = 0; i < contador; i++) {
             if (pessoas[i].getMatricula().equals(matricula)) {
@@ -17,13 +23,7 @@ public class Dados {
         }
         return false;
     }
-
-
-    public Dados() {
-        pessoas = new Pessoa[400];
-        contador = 0;
-        crud = new Crud();
-    }
+ 
     public void leArquivo(){
         this.contador=0;
         try {
@@ -104,11 +104,6 @@ public class Dados {
         }
         System.out.println("Pessoa com matrícula " + matricula + " não encontrada.");
         
-    }
-    public void listarPessoas() {
-        for (int i = 0; i < contador; i++) {
-            pessoas[i].imprimir();
-        }
     }
     public Pessoa buscarPorMatricula(String matricula) {
     for (int i = 0; i < contador; i++) {

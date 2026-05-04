@@ -92,11 +92,6 @@ public class Crud {
         return novoConteudo;
     }
 
-    public void imprimirArquivo(){
-        String arquivo = leArquivotodo();
-            System.out.println(arquivo);
-        
-    }
     public void deletarPessoaArquivo(String matricula){
         String novoarquivo = tirarLinha(matricula);
         modificaArquivo(novoarquivo);
@@ -105,7 +100,7 @@ public class Crud {
     }
     public void adicionaPessoaArquivo(Pessoa pessoa){
         String arqantigo = leArquivotodo();
-        String linhanova = pessoa.toCSV();
+        String linhanova = pessoa.toString();
 
         String novoConteudo = arqantigo + linhanova;
 
@@ -118,7 +113,7 @@ public class Crud {
         }
     }
     public void modificaPessoaArquivo(Pessoa pessoa, String matricula){
-        String arquivoNovo = mudaLinha(matricula, pessoa.toCSV());
+        String arquivoNovo = mudaLinha(matricula, pessoa.toString());
         if(modificaArquivo(arquivoNovo)){
             System.out.println("pessoa modificada");
         }else{

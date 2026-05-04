@@ -5,14 +5,8 @@ public class Docente extends Pessoa{
         super(matricula, nome, email, senha, cargo);
     }
 
-    @Override
-    public void imprimir() {
-        super.imprimir();
-        System.out.printf("\n");
-    }
-
      @Override
-     public String toCSV() {
-        return super.toCSV() +  ";;";
+     public String toString() {
+        return super.toString() +  ";;";
      }
 }

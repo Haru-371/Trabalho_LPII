@@ -50,11 +50,8 @@ public class Pessoa{
         cargo=novoCargo;
     }
 
-    public void imprimir() {
-        System.out.printf("%-7s %-22s %-33s %-12s %-10s",matricula, nome, email, senha, cargo);
-    }
-
-    public String toCSV() {
+    @Override
+    public String toString() {
         return matricula + ";" + nome + ";" + email + ";" + senha + ";" + cargo;
     }
 }

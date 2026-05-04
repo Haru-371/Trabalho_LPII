@@ -40,7 +40,7 @@ public class TelaDeletar extends JFrame implements java.awt.event.ActionListener
         String matricula = txtMatricula.getText();
         if (dadosReferencia.buscarPorMatricula(matricula) == null) {
             JOptionPane.showMessageDialog(this, 
-            "Matrícula não encontrada! Verifique a matrícula e tente novamente.", 
+            "Matrícula não encontrada! \n Verifique a matrícula e tente novamente.", 
             "Erro de Validação", 
             JOptionPane.WARNING_MESSAGE);
             return;

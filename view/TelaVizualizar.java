@@ -1,5 +1,7 @@
 package view;
 
+import java.io.File;
+import java.util.Scanner;
 import crud.Dados;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -42,8 +44,8 @@ public class TelaVizualizar extends JFrame {
         //Preenchendo a tabela com os dados do arquivo csv
         modelo.setRowCount(0);
         try {
-            java.io.File arquivo = new java.io.File("pessoal.csv");
-            java.util.Scanner sc = new java.util.Scanner(arquivo);
+            File arquivo = new File("pessoal.csv");
+            Scanner sc = new Scanner(arquivo);
             //pula o cabeçalho
             if (sc.hasNextLine()){
                 sc.nextLine();

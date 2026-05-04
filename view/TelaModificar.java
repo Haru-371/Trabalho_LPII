@@ -181,13 +181,20 @@ public class TelaModificar extends JFrame implements java.awt.event.ActionListen
                 "Erro de Validação", 
                 JOptionPane.WARNING_MESSAGE);
             return;
-        }
+             }
             String senha = txtSenha.getText();
             String cargo = (String) comboCargo.getSelectedItem();
 
 
             String matriculaOriginal = pessoaAtual.getMatricula();
             String novaMatricula = txtMatriculaEdicao.getText();
+            if(!matriculaOriginal.equals(novaMatricula) && dadosReferencia.matriculaExiste(novaMatricula)){
+                JOptionPane.showMessageDialog(this, 
+                "Já existe alguém com essa matricula!", 
+                "Erro de Validação", 
+                JOptionPane.WARNING_MESSAGE);
+                return;
+            }
 
             Pessoa novaPessoa;
 
