@@ -7,12 +7,12 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 
-public class TelaVizualizar extends JFrame {
+public class TelaVisualizar extends JFrame {
 
     private JTable tabela;
     private DefaultTableModel modelo;
 
-    public TelaVizualizar(Dados dados) {
+    public TelaVisualizar(Dados dados) {
         initComponents();
         preencherTabela(); 
     }
@@ -23,7 +23,7 @@ public class TelaVizualizar extends JFrame {
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
         //declarando os nomes das colunas da tabela
-        String[] colunas = {"Matrícula", "Nome", "Email", "Cargo", "turma", "setor"};
+        String[] colunas = {"Matrícula", "Nome", "Email", "Senha", "Cargo", "turma", "setor"};
         
         modelo = new DefaultTableModel(colunas, 0) {
             //Fazendo as células não serem editáveis
@@ -59,6 +59,7 @@ public class TelaVizualizar extends JFrame {
                     dados[0], // matricula
                     dados[1], // nome
                     dados[2], // email
+                    dados[3], //senha
                     dados[4], // cargo
                     dados[5].isEmpty() ? "-" : dados[5], // turma
                     dados[6].isEmpty() ? "-" : dados[6]  // setor

@@ -102,7 +102,7 @@ public class TelaInicial extends JFrame implements java.awt.event.ActionListener
     }  
     
     private void abrirTelaVisualizacao(){
-        TelaVizualizar telaView = new TelaVizualizar(repositorio);
+        TelaVisualizar telaView = new TelaVisualizar(repositorio);
         telaView.setVisible(true);
     }
 
